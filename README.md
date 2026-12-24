@@ -1,4 +1,4 @@
-# HR/IT Helpdesk Agent (`PROJECT-A-ANTIGRAVITY`)
+# HR/IT Helpdesk Agent 
 
 ## 1. Project Overview
 
@@ -124,7 +124,7 @@ PROJECT-A-ANTIGRAVITY/
 Create the root `.env` file from `.env.example` (PowerShell):
 
 ```powershell
-cd "PROJECT-A-ANTIGRAVITY"
+cd "PROJECT-A-HELPDESK"
 Copy-Item .env.example .env
 ```
 
@@ -166,7 +166,7 @@ docker compose down
 
 ## 7. Backend Startup Instructions
 
-From `PROJECT-A-ANTIGRAVITY\backend`:
+From `PROJECT-A-HELPDESK\backend`:
 
 ```powershell
 python -m venv .venv
@@ -183,7 +183,7 @@ The API will be available at:
 
 ## 8. Frontend Startup Instructions
 
-From `PROJECT-A-ANTIGRAVITY\frontend`:
+From `PROJECT-A-HELPDESK\frontend`:
 
 ```powershell
 npm install
@@ -217,7 +217,7 @@ npm run build
 
 ### Backend Unit Tests (no live PostgreSQL required)
 
-From `PROJECT-A-ANTIGRAVITY\backend`:
+From `PROJECT-A-HELPDESK\backend`:
 
 ```powershell
 .\.venv\Scripts\python.exe -m pytest -m "not integration" -v
