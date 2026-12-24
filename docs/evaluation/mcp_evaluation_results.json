@@ -1,0 +1,444 @@
+{
+  "mode_a_offline_mocked": {
+    "execution_mode": "offline_mocked",
+    "database_type": "mocked_mcp_and_in_memory_sqlite",
+    "summary": {
+      "total_cases": 2,
+      "tool_selection_accuracy": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "data_accuracy": 1.0,
+      "aggregate_accuracy": 1.0
+    },
+    "cases": [
+      {
+        "test_id": "ASSESS-05",
+        "question": "What is the annual leave balance for employee E102?",
+        "expected_tool": "get_leave_balance",
+        "actual_tool": "get_leave_balance",
+        "tool_selection_correct": true,
+        "expected_args": {
+          "employee_id": "E102",
+          "leave_type": "Annual"
+        },
+        "actual_args": {
+          "employee_id": "E102",
+          "leave_type": "Annual"
+        },
+        "tool_args_correct": true,
+        "final_mode": "mcp_tool",
+        "expected_mode": "mcp_tool",
+        "data_accurate": true,
+        "aggregate_accurate": true,
+        "db_ground_truth": {
+          "found": true,
+          "employee_id": "E102",
+          "full_name": "Daniel Brooks",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 8,
+              "remaining_days": 12
+            }
+          ],
+          "totals": {
+            "total_days": 20,
+            "used_days": 8,
+            "remaining_days": 12
+          }
+        },
+        "mcp_tool_result": {
+          "found": true,
+          "employee_id": "E102",
+          "full_name": "Daniel Brooks",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 8,
+              "remaining_days": 12
+            }
+          ]
+        },
+        "answer": "Leave balance for **Daniel Brooks** (`E102`):\n- **Annual Leave:** 12 remaining (Total: 20, Used: 8)"
+      },
+      {
+        "test_id": "ASSESS-06",
+        "question": "Give me the leave summary for employee E104.",
+        "expected_tool": "get_employee_leave_summary",
+        "actual_tool": "get_employee_leave_summary",
+        "tool_selection_correct": true,
+        "expected_args": {
+          "employee_id": "E104"
+        },
+        "actual_args": {
+          "employee_id": "E104"
+        },
+        "tool_args_correct": true,
+        "final_mode": "mcp_tool",
+        "expected_mode": "mcp_tool",
+        "data_accurate": true,
+        "aggregate_accurate": true,
+        "db_ground_truth": {
+          "found": true,
+          "employee_id": "E104",
+          "full_name": "Marcus Rivera",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 12,
+              "remaining_days": 8
+            },
+            {
+              "leave_type": "Casual",
+              "total_days": 7,
+              "used_days": 2,
+              "remaining_days": 5
+            },
+            {
+              "leave_type": "Sick",
+              "total_days": 10,
+              "used_days": 4,
+              "remaining_days": 6
+            }
+          ],
+          "totals": {
+            "total_days": 37,
+            "used_days": 18,
+            "remaining_days": 19
+          }
+        },
+        "mcp_tool_result": {
+          "found": true,
+          "employee_id": "E104",
+          "full_name": "Marcus Rivera",
+          "categories": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 12,
+              "remaining_days": 8
+            },
+            {
+              "leave_type": "Casual",
+              "total_days": 7,
+              "used_days": 2,
+              "remaining_days": 5
+            },
+            {
+              "leave_type": "Sick",
+              "total_days": 10,
+              "used_days": 4,
+              "remaining_days": 6
+            }
+          ],
+          "totals": {
+            "total_days": 37,
+            "used_days": 18,
+            "remaining_days": 19
+          }
+        },
+        "answer": "Leave summary for **Marcus Rivera** (`E104`):\n- **Annual Leave:** Total 20, Used 12, Remaining 8\n- **Casual Leave:** Total 7, Used 2, Remaining 5\n- **Sick Leave:** Total 10, Used 4, Remaining 6\n- **Total Across All Categories:** Total 37, Used 18, Remaining 19"
+      }
+    ]
+  },
+  "mode_b_sqlite_stdio": {
+    "execution_mode": "sqlite_stdio",
+    "database_type": "isolated_sqlite_stdio_mcp",
+    "summary": {
+      "total_cases": 2,
+      "tool_selection_accuracy": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "data_accuracy": 1.0,
+      "aggregate_accuracy": 1.0
+    },
+    "cases": [
+      {
+        "test_id": "ASSESS-05",
+        "question": "What is the annual leave balance for employee E102?",
+        "expected_tool": "get_leave_balance",
+        "actual_tool": "get_leave_balance",
+        "tool_selection_correct": true,
+        "expected_args": {
+          "employee_id": "E102",
+          "leave_type": "Annual"
+        },
+        "actual_args": {
+          "employee_id": "E102",
+          "leave_type": "Annual"
+        },
+        "tool_args_correct": true,
+        "final_mode": "mcp_tool",
+        "expected_mode": "mcp_tool",
+        "data_accurate": true,
+        "aggregate_accurate": true,
+        "db_ground_truth": {
+          "found": true,
+          "employee_id": "E102",
+          "full_name": "Daniel Brooks",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 8,
+              "remaining_days": 12
+            }
+          ],
+          "totals": {
+            "total_days": 20,
+            "used_days": 8,
+            "remaining_days": 12
+          }
+        },
+        "mcp_tool_result": {
+          "found": true,
+          "employee_id": "E102",
+          "full_name": "Daniel Brooks",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 8,
+              "remaining_days": 12
+            }
+          ]
+        },
+        "answer": "Leave balance for **Daniel Brooks** (`E102`):\n- **Annual Leave:** 12 remaining (Total: 20, Used: 8)"
+      },
+      {
+        "test_id": "ASSESS-06",
+        "question": "Give me the leave summary for employee E104.",
+        "expected_tool": "get_employee_leave_summary",
+        "actual_tool": "get_employee_leave_summary",
+        "tool_selection_correct": true,
+        "expected_args": {
+          "employee_id": "E104"
+        },
+        "actual_args": {
+          "employee_id": "E104"
+        },
+        "tool_args_correct": true,
+        "final_mode": "mcp_tool",
+        "expected_mode": "mcp_tool",
+        "data_accurate": true,
+        "aggregate_accurate": true,
+        "db_ground_truth": {
+          "found": true,
+          "employee_id": "E104",
+          "full_name": "Marcus Rivera",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 12,
+              "remaining_days": 8
+            },
+            {
+              "leave_type": "Casual",
+              "total_days": 7,
+              "used_days": 2,
+              "remaining_days": 5
+            },
+            {
+              "leave_type": "Sick",
+              "total_days": 10,
+              "used_days": 4,
+              "remaining_days": 6
+            }
+          ],
+          "totals": {
+            "total_days": 37,
+            "used_days": 18,
+            "remaining_days": 19
+          }
+        },
+        "mcp_tool_result": {
+          "found": true,
+          "employee_id": "E104",
+          "full_name": "Marcus Rivera",
+          "categories": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 12,
+              "remaining_days": 8
+            },
+            {
+              "leave_type": "Casual",
+              "total_days": 7,
+              "used_days": 2,
+              "remaining_days": 5
+            },
+            {
+              "leave_type": "Sick",
+              "total_days": 10,
+              "used_days": 4,
+              "remaining_days": 6
+            }
+          ],
+          "totals": {
+            "total_days": 37,
+            "used_days": 18,
+            "remaining_days": 19
+          }
+        },
+        "answer": "Leave summary for **Marcus Rivera** (`E104`):\n- **Annual Leave:** Total 20, Used 12, Remaining 8\n- **Casual Leave:** Total 7, Used 2, Remaining 5\n- **Sick Leave:** Total 10, Used 4, Remaining 6\n- **Total Across All Categories:** Total 37, Used 18, Remaining 19"
+      }
+    ],
+    "discovered_tools": [
+      "get_employee",
+      "get_leave_balance",
+      "get_employee_leave_summary"
+    ]
+  },
+  "mode_c_live_postgresql": {
+    "execution_mode": "live_postgresql",
+    "database_type": "postgresql_17_stdio_mcp",
+    "summary": {
+      "total_cases": 2,
+      "tool_selection_accuracy": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "data_accuracy": 1.0,
+      "aggregate_accuracy": 1.0
+    },
+    "cases": [
+      {
+        "test_id": "ASSESS-05",
+        "question": "What is the annual leave balance for employee E102?",
+        "expected_tool": "get_leave_balance",
+        "actual_tool": "get_leave_balance",
+        "tool_selection_correct": true,
+        "expected_args": {
+          "employee_id": "E102",
+          "leave_type": "Annual"
+        },
+        "actual_args": {
+          "employee_id": "E102",
+          "leave_type": "Annual"
+        },
+        "tool_args_correct": true,
+        "final_mode": "mcp_tool",
+        "expected_mode": "mcp_tool",
+        "data_accurate": true,
+        "aggregate_accurate": true,
+        "db_ground_truth": {
+          "found": true,
+          "employee_id": "E102",
+          "full_name": "Daniel Brooks",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 8,
+              "remaining_days": 12
+            }
+          ],
+          "totals": {
+            "total_days": 20,
+            "used_days": 8,
+            "remaining_days": 12
+          }
+        },
+        "mcp_tool_result": {
+          "found": true,
+          "employee_id": "E102",
+          "full_name": "Daniel Brooks",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 8,
+              "remaining_days": 12
+            }
+          ]
+        },
+        "answer": "Leave balance for **Daniel Brooks** (`E102`):\n- **Annual Leave:** 12 remaining (Total: 20, Used: 8)"
+      },
+      {
+        "test_id": "ASSESS-06",
+        "question": "Give me the leave summary for employee E104.",
+        "expected_tool": "get_employee_leave_summary",
+        "actual_tool": "get_employee_leave_summary",
+        "tool_selection_correct": true,
+        "expected_args": {
+          "employee_id": "E104"
+        },
+        "actual_args": {
+          "employee_id": "E104"
+        },
+        "tool_args_correct": true,
+        "final_mode": "mcp_tool",
+        "expected_mode": "mcp_tool",
+        "data_accurate": true,
+        "aggregate_accurate": true,
+        "db_ground_truth": {
+          "found": true,
+          "employee_id": "E104",
+          "full_name": "Marcus Rivera",
+          "balances": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 12,
+              "remaining_days": 8
+            },
+            {
+              "leave_type": "Casual",
+              "total_days": 7,
+              "used_days": 2,
+              "remaining_days": 5
+            },
+            {
+              "leave_type": "Sick",
+              "total_days": 10,
+              "used_days": 4,
+              "remaining_days": 6
+            }
+          ],
+          "totals": {
+            "total_days": 37,
+            "used_days": 18,
+            "remaining_days": 19
+          }
+        },
+        "mcp_tool_result": {
+          "found": true,
+          "employee_id": "E104",
+          "full_name": "Marcus Rivera",
+          "categories": [
+            {
+              "leave_type": "Annual",
+              "total_days": 20,
+              "used_days": 12,
+              "remaining_days": 8
+            },
+            {
+              "leave_type": "Casual",
+              "total_days": 7,
+              "used_days": 2,
+              "remaining_days": 5
+            },
+            {
+              "leave_type": "Sick",
+              "total_days": 10,
+              "used_days": 4,
+              "remaining_days": 6
+            }
+          ],
+          "totals": {
+            "total_days": 37,
+            "used_days": 18,
+            "remaining_days": 19
+          }
+        },
+        "answer": "Leave summary for **Marcus Rivera** (`E104`):\n- **Annual Leave:** Total 20, Used 12, Remaining 8\n- **Casual Leave:** Total 7, Used 2, Remaining 5\n- **Sick Leave:** Total 10, Used 4, Remaining 6\n- **Total Across All Categories:** Total 37, Used 18, Remaining 19"
+      }
+    ],
+    "discovered_tools": [
+      "get_employee",
+      "get_leave_balance",
+      "get_employee_leave_summary"
+    ]
+  }
+}

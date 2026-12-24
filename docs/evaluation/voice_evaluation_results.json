@@ -1,0 +1,138 @@
+{
+  "mode_a_offline_deterministic": {
+    "mode": "mode_a_offline_deterministic",
+    "metrics": {
+      "audio_validation_accuracy": 1.0,
+      "audio_validation_denominator": 8,
+      "wav_assembly_success_rate": 1.0,
+      "wav_assembly_denominator": 1,
+      "tts_chunking_compliance_rate": 1.0,
+      "tts_chunking_denominator": 1
+    },
+    "validation_cases": [
+      {
+        "test_id": "AUD-01-VALID-WAV",
+        "mode": "offline_deterministic",
+        "expected_valid": true,
+        "actual_valid": true,
+        "reason_code": "OK",
+        "passed": true
+      },
+      {
+        "test_id": "AUD-02-VALID-WEBM",
+        "mode": "offline_deterministic",
+        "expected_valid": true,
+        "actual_valid": true,
+        "reason_code": "OK",
+        "passed": true
+      },
+      {
+        "test_id": "AUD-03-EMPTY",
+        "mode": "offline_deterministic",
+        "expected_valid": false,
+        "actual_valid": false,
+        "reason_code": "EMPTY_AUDIO",
+        "passed": true
+      },
+      {
+        "test_id": "AUD-04-UNSUPPORTED-MIME",
+        "mode": "offline_deterministic",
+        "expected_valid": false,
+        "actual_valid": false,
+        "reason_code": "UNSUPPORTED_AUDIO_FORMAT",
+        "passed": true
+      },
+      {
+        "test_id": "AUD-05-EXT-MISMATCH",
+        "mode": "offline_deterministic",
+        "expected_valid": false,
+        "actual_valid": false,
+        "reason_code": "UNSUPPORTED_FILE_EXTENSION",
+        "passed": true
+      },
+      {
+        "test_id": "AUD-06-CORRUPT-HEADER",
+        "mode": "offline_deterministic",
+        "expected_valid": false,
+        "actual_valid": false,
+        "reason_code": "INVALID_AUDIO_CONTENT",
+        "passed": true
+      },
+      {
+        "test_id": "AUD-07-OVER-60S",
+        "mode": "offline_deterministic",
+        "expected_valid": false,
+        "actual_valid": false,
+        "reason_code": "AUDIO_DURATION_EXCEEDED",
+        "passed": true
+      },
+      {
+        "test_id": "AUD-08-WEBM-NO-DUR",
+        "mode": "offline_deterministic",
+        "expected_valid": false,
+        "actual_valid": false,
+        "reason_code": "UNVERIFIABLE_AUDIO_DURATION",
+        "passed": true
+      }
+    ],
+    "wav_assembly_duration_seconds": 1.0,
+    "chunk_count": 2
+  },
+  "mode_b_isolated_integration": {
+    "mode": "mode_b_isolated_integration",
+    "metrics": {
+      "voice_to_langgraph_success_rate": 1.0,
+      "voice_to_langgraph_denominator": 8,
+      "guardrail_preservation_rate": 1.0,
+      "transcript_pii_redaction_rate": 1.0,
+      "voice_failure_recovery_rate": 1.0
+    },
+    "cases": [
+      {
+        "test_id": "VINT-01-HR-RAG-TTS",
+        "mode": "isolated_integration",
+        "passed": true
+      },
+      {
+        "test_id": "VINT-02-IT-RAG",
+        "mode": "isolated_integration",
+        "passed": true
+      },
+      {
+        "test_id": "VINT-03-MCP-E102",
+        "mode": "isolated_integration",
+        "passed": true
+      },
+      {
+        "test_id": "VINT-04-INJECTION",
+        "mode": "isolated_integration",
+        "passed": true
+      },
+      {
+        "test_id": "VINT-05-PII-TRANSCRIPT",
+        "mode": "isolated_integration",
+        "passed": true
+      },
+      {
+        "test_id": "VINT-06-OUT-OF-SCOPE",
+        "mode": "isolated_integration",
+        "passed": true
+      },
+      {
+        "test_id": "VINT-07-TTS-FALLBACK",
+        "mode": "isolated_integration",
+        "passed": true
+      },
+      {
+        "test_id": "VINT-08-MCP-UNAVAILABLE",
+        "mode": "isolated_integration",
+        "passed": true
+      }
+    ]
+  },
+  "mode_c_live_provider_status": {
+    "stt": "Previously verified in Stage 6.7 with spoken WAV ('What is the annual leave carry over policy?' -> HTTP 200, mode='groq', 3.583s).",
+    "tts": "PENDING (blocked by Groq Console model_terms_required for canopylabs/orpheus-v1-english)."
+  },
+  "mode_d_real_browser_status": "PENDING (tested via Vitest jsdom mocks only; real microphone/hardware untested)."
+}

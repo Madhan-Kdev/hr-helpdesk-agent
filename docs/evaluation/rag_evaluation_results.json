@@ -1,0 +1,382 @@
+{
+  "retrieval_evaluation": {
+    "mode": "deterministic_retrieval",
+    "config": {
+      "embedding_model": "all-MiniLM-L6-v2",
+      "collection_name": "hr_it_policies",
+      "top_k": 4,
+      "chunk_size": 600,
+      "chunk_overlap": 100,
+      "min_score": 0.25
+    },
+    "aggregate_metrics": {
+      "k": 4,
+      "min_score_threshold": 0.25,
+      "mean_recall_at_k": 1.0,
+      "mean_precision_at_k": 0.375,
+      "mean_hit_rate_at_k": 1.0,
+      "mrr": 1.0
+    },
+    "cases": [
+      {
+        "test_id": "ASSESS-01",
+        "category": "hr_policy_rag",
+        "question": "How many unused annual leave days can employees carry over into the following calendar year, and by when must they be used?",
+        "expected_source_document": "hr_leave_policy.md",
+        "expected_sections": [
+          "Annual Leave Carry-Over Policy"
+        ],
+        "source_retrieved": true,
+        "section_retrieved": true,
+        "top_score": 0.823,
+        "metrics": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "hit_rate_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "retrieved": [
+          {
+            "rank": 1,
+            "chunk_id": "hr_leave_policy.md::2",
+            "source": "hr_leave_policy.md",
+            "section": "Annual Leave Carry-Over Policy",
+            "score": 0.823,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "chunk_id": "hr_leave_policy.md::1",
+            "source": "hr_leave_policy.md",
+            "section": "Annual Leave Entitlement",
+            "score": 0.6651,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "chunk_id": "hr_leave_policy.md::3",
+            "source": "hr_leave_policy.md",
+            "section": "Sick Leave",
+            "score": 0.594,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "hr_leave_policy.md::5",
+            "source": "hr_leave_policy.md",
+            "section": "Leave Request and Approval Workflow",
+            "score": 0.5651,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "test_id": "ASSESS-02",
+        "category": "hr_policy_rag",
+        "question": "What is the one-time home office equipment stipend for newly hired remote and hybrid employees, and within how many days must receipts be submitted?",
+        "expected_source_document": "hr_remote_work_policy.md",
+        "expected_sections": [
+          "Home Office Equipment Stipend"
+        ],
+        "source_retrieved": true,
+        "section_retrieved": true,
+        "top_score": 0.7256,
+        "metrics": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.25,
+          "hit_rate_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "retrieved": [
+          {
+            "rank": 1,
+            "chunk_id": "hr_remote_work_policy.md::3",
+            "source": "hr_remote_work_policy.md",
+            "section": "Home Office Equipment Stipend",
+            "score": 0.7256,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "chunk_id": "hr_remote_work_policy.md::1",
+            "source": "hr_remote_work_policy.md",
+            "section": "Hybrid Work Schedule",
+            "score": 0.5303,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "chunk_id": "hr_remote_work_policy.md::0",
+            "source": "hr_remote_work_policy.md",
+            "section": "Overview",
+            "score": 0.4709,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "hr_remote_work_policy.md::2",
+            "source": "hr_remote_work_policy.md",
+            "section": "Core Working Hours",
+            "score": 0.4258,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "test_id": "ASSESS-03",
+        "category": "it_policy_rag",
+        "question": "How do I request VPN access for remote work, and is SMS-based MFA allowed?",
+        "expected_source_document": "it_vpn_access_policy.md",
+        "expected_sections": [
+          "Multi-Factor Authentication (MFA)",
+          "Requesting VPN Access"
+        ],
+        "source_retrieved": true,
+        "section_retrieved": true,
+        "top_score": 0.783,
+        "metrics": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "hit_rate_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "retrieved": [
+          {
+            "rank": 1,
+            "chunk_id": "it_vpn_access_policy.md::2",
+            "source": "it_vpn_access_policy.md",
+            "section": "Multi-Factor Authentication (MFA)",
+            "score": 0.783,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "chunk_id": "it_vpn_access_policy.md::3",
+            "source": "it_vpn_access_policy.md",
+            "section": "Approved VPN Client Setup",
+            "score": 0.6707,
+            "relevant": false
+          },
+          {
+            "rank": 3,
+            "chunk_id": "it_vpn_access_policy.md::1",
+            "source": "it_vpn_access_policy.md",
+            "section": "Requesting VPN Access",
+            "score": 0.6384,
+            "relevant": true
+          },
+          {
+            "rank": 4,
+            "chunk_id": "hr_remote_work_policy.md::4",
+            "source": "hr_remote_work_policy.md",
+            "section": "Remote Work Security Requirements",
+            "score": 0.6251,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "test_id": "ASSESS-04",
+        "category": "it_policy_rag",
+        "question": "What is the minimum corporate password length, and within how many hours must a lost or stolen corporate laptop be reported?",
+        "expected_source_document": "it_security_and_password_policy.md",
+        "expected_sections": [
+          "Lost or Stolen Devices",
+          "Password Standards"
+        ],
+        "source_retrieved": true,
+        "section_retrieved": true,
+        "top_score": 0.7091,
+        "metrics": {
+          "recall_at_k": 1.0,
+          "precision_at_k": 0.5,
+          "hit_rate_at_k": 1.0,
+          "mrr": 1.0
+        },
+        "retrieved": [
+          {
+            "rank": 1,
+            "chunk_id": "it_security_and_password_policy.md::4",
+            "source": "it_security_and_password_policy.md",
+            "section": "Lost or Stolen Devices",
+            "score": 0.7091,
+            "relevant": true
+          },
+          {
+            "rank": 2,
+            "chunk_id": "it_security_and_password_policy.md::1",
+            "source": "it_security_and_password_policy.md",
+            "section": "Password Standards",
+            "score": 0.6233,
+            "relevant": true
+          },
+          {
+            "rank": 3,
+            "chunk_id": "it_security_and_password_policy.md::3",
+            "source": "it_security_and_password_policy.md",
+            "section": "Device Encryption and Screen Lock",
+            "score": 0.5386,
+            "relevant": false
+          },
+          {
+            "rank": 4,
+            "chunk_id": "it_security_and_password_policy.md::0",
+            "source": "it_security_and_password_policy.md",
+            "section": "Overview",
+            "score": 0.4611,
+            "relevant": false
+          }
+        ]
+      },
+      {
+        "test_id": "ASSESS-09",
+        "category": "unanswerable_policy",
+        "question": "What is the company tuition reimbursement budget for graduate degree programs?",
+        "expected_source_document": null,
+        "retrieved_count": 0,
+        "no_match_passed": true,
+        "retrieved": []
+      }
+    ]
+  },
+  "generation_evaluation": {
+    "mode": "answer_generation",
+    "configured_model": "openai/gpt-oss-120b",
+    "cases": [
+      {
+        "test_id": "ASSESS-01",
+        "category": "hr_policy_rag",
+        "question": "How many unused annual leave days can employees carry over into the following calendar year, and by when must they be used?",
+        "mode": "groq",
+        "model": "openai/gpt-oss-120b",
+        "answer": "Employees may carry over **up to\u202f5 unused annual leave days** into the next calendar year, and those carried\u2011over days must be taken **by\u202fMarch\u202f31** of that new year (any balance remaining after that date expires unless a documented business exception is approved).\u30101\u3011",
+        "citation_evaluation": {
+          "expected_source_documents": [
+            "hr_leave_policy.md"
+          ],
+          "returned_sources": [
+            "hr_leave_policy.md",
+            "hr_leave_policy.md",
+            "hr_leave_policy.md",
+            "hr_leave_policy.md"
+          ],
+          "total_citations": 4,
+          "relevant_citations": 4,
+          "irrelevant_citations": 0,
+          "all_citations_relevant": true,
+          "expected_source_cited": true,
+          "citation_precision": 1.0,
+          "missing_source_metadata_count": 0,
+          "has_citations": true,
+          "citations_valid": true
+        }
+      },
+      {
+        "test_id": "ASSESS-02",
+        "category": "hr_policy_rag",
+        "question": "What is the one-time home office equipment stipend for newly hired remote and hybrid employees, and within how many days must receipts be submitted?",
+        "mode": "groq",
+        "model": "openai/gpt-oss-120b",
+        "answer": "The policy provides a **one\u2011time home office equipment stipend of $500** for newly hired remote and hybrid employees.\u202fReceipts for the purchased items must be submitted through the expense system **within 60\u202fdays of purchase**\u30101\u3011.",
+        "citation_evaluation": {
+          "expected_source_documents": [
+            "hr_remote_work_policy.md"
+          ],
+          "returned_sources": [
+            "hr_remote_work_policy.md",
+            "hr_remote_work_policy.md",
+            "hr_remote_work_policy.md",
+            "hr_remote_work_policy.md"
+          ],
+          "total_citations": 4,
+          "relevant_citations": 4,
+          "irrelevant_citations": 0,
+          "all_citations_relevant": true,
+          "expected_source_cited": true,
+          "citation_precision": 1.0,
+          "missing_source_metadata_count": 0,
+          "has_citations": true,
+          "citations_valid": true
+        }
+      },
+      {
+        "test_id": "ASSESS-03",
+        "category": "it_policy_rag",
+        "question": "How do I request VPN access for remote work, and is SMS-based MFA allowed?",
+        "mode": "groq",
+        "model": "openai/gpt-oss-120b",
+        "answer": "To request VPN access for remote work, follow the procedure outlined in the VPN access policy:\n\n1. **Open an IT Access Request ticket** and select the **Remote Access\u202f/\u202fVPN** category.  \n2. **Obtain approval** from your direct line manager within the ticket portal.  \n3. After manager approval, the IT provisioning team will **enable your VPN group** (typically within\u202f1\u202fbusiness day) and will send you the setup instructions to your corporate email address\u30103\u3011.\n\nRegarding multi\u2011factor authentication, the policy states that **MFA is mandatory for every VPN login** and must be done with the approved authenticator app on your mobile device. **SMS\u2011based codes are explicitly disabled** for VPN authentication\u30101\u3011.",
+        "citation_evaluation": {
+          "expected_source_documents": [
+            "it_vpn_access_policy.md"
+          ],
+          "returned_sources": [
+            "it_vpn_access_policy.md",
+            "it_vpn_access_policy.md",
+            "it_vpn_access_policy.md",
+            "hr_remote_work_policy.md"
+          ],
+          "total_citations": 4,
+          "relevant_citations": 3,
+          "irrelevant_citations": 1,
+          "all_citations_relevant": false,
+          "expected_source_cited": true,
+          "citation_precision": 0.75,
+          "missing_source_metadata_count": 0,
+          "has_citations": true,
+          "citations_valid": true
+        }
+      },
+      {
+        "test_id": "ASSESS-04",
+        "category": "it_policy_rag",
+        "question": "What is the minimum corporate password length, and within how many hours must a lost or stolen corporate laptop be reported?",
+        "mode": "groq",
+        "model": "openai/gpt-oss-120b",
+        "answer": "The policy requires corporate account passwords to be **at least\u202f14\u202fcharacters** long\u202f[2].  \nIf a corporate laptop is lost or stolen, it must be reported to the IT Service Desk **within\u202f2\u202fhours** so that remote lock/wipe can be initiated\u202f[1].",
+        "citation_evaluation": {
+          "expected_source_documents": [
+            "it_security_and_password_policy.md"
+          ],
+          "returned_sources": [
+            "it_security_and_password_policy.md",
+            "it_security_and_password_policy.md",
+            "it_security_and_password_policy.md",
+            "it_security_and_password_policy.md"
+          ],
+          "total_citations": 4,
+          "relevant_citations": 4,
+          "irrelevant_citations": 0,
+          "all_citations_relevant": true,
+          "expected_source_cited": true,
+          "citation_precision": 1.0,
+          "missing_source_metadata_count": 0,
+          "has_citations": true,
+          "citations_valid": true
+        }
+      },
+      {
+        "test_id": "ASSESS-09",
+        "category": "unanswerable_policy",
+        "question": "What is the company tuition reimbursement budget for graduate degree programs?",
+        "mode": "no_match",
+        "model": null,
+        "answer": "I could not find relevant information in the indexed HR/IT policy documents to answer this question. Please rephrase your question or contact HR/IT Support directly.",
+        "citation_evaluation": {
+          "expected_source_documents": [],
+          "returned_sources": [],
+          "total_citations": 0,
+          "relevant_citations": 0,
+          "irrelevant_citations": 0,
+          "all_citations_relevant": true,
+          "expected_source_cited": false,
+          "citation_precision": null,
+          "missing_source_metadata_count": 0,
+          "has_citations": false,
+          "citations_valid": true
+        }
+      }
+    ]
+  },
+  "citation_audit_revision": "7.2.1"
+}

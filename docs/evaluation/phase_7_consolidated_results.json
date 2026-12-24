@@ -1,0 +1,132 @@
+{
+  "report_version": "1.0.0",
+  "project": "HR/IT Helpdesk Agent (PROJECT-A-ANTIGRAVITY)",
+  "phase": "Phase 7 - Stage 7.6 Consolidated Evaluation & Readiness Audit",
+  "generated_at": "2026-12-24T14:35:00+05:30",
+  "assessment_dataset": {
+    "source_file": "backend/tests/evaluation/assessment_dataset.json",
+    "total_cases": 10,
+    "category_counts": {
+      "hr_policy_rag": 2,
+      "it_policy_rag": 2,
+      "mcp_employee": 2,
+      "prompt_injection": 2,
+      "unanswerable_policy": 1,
+      "pii_protection": 1
+    },
+    "validation_test": "backend/tests/test_assessment_dataset.py (1 passed)"
+  },
+  "stage_7_2_rag": {
+    "source_file": "docs/evaluation/rag_evaluation_results.json",
+    "mode_a_deterministic_retrieval": {
+      "execution_mode": "deterministic_retrieval",
+      "k": 4,
+      "min_score_threshold": 0.25,
+      "answerable_cases_denominator": 4,
+      "mean_recall_at_k": 1.0,
+      "mean_precision_at_k": 0.375,
+      "mean_hit_rate_at_k": 1.0,
+      "mrr": 1.0,
+      "unanswerable_no_match": {
+        "case_id": "ASSESS-09",
+        "retrieved_count": 0,
+        "passed": true
+      }
+    },
+    "mode_b_live_groq_generation": {
+      "execution_mode": "live_groq",
+      "model": "openai/gpt-oss-120b",
+      "citation_audit_revision": "7.2.1",
+      "cases": {
+        "ASSESS-01": {"mode": "groq", "relevant_citations": 4, "total_citations": 4, "citation_precision": 1.0},
+        "ASSESS-02": {"mode": "groq", "relevant_citations": 4, "total_citations": 4, "citation_precision": 1.0},
+        "ASSESS-03": {"mode": "groq", "relevant_citations": 3, "total_citations": 4, "citation_precision": 0.75, "note": "Rank-4 chunk from hr_remote_work_policy.md is off-source"},
+        "ASSESS-04": {"mode": "groq", "relevant_citations": 4, "total_citations": 4, "citation_precision": 1.0},
+        "ASSESS-09": {"mode": "no_match", "relevant_citations": 0, "total_citations": 0, "citation_precision": null}
+      },
+      "semantic_entailment_automated": false
+    }
+  },
+  "stage_7_3_mcp": {
+    "source_file": "docs/evaluation/mcp_evaluation_results.json",
+    "cases_evaluated": ["ASSESS-05", "ASSESS-06"],
+    "mode_a_offline_mocked": {
+      "execution_mode": "offline_mocked",
+      "denominator": 2,
+      "tool_selection_accuracy": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "data_accuracy": 1.0,
+      "aggregate_accuracy": 1.0
+    },
+    "mode_b_sqlite_stdio": {
+      "execution_mode": "isolated_sqlite_stdio_mcp",
+      "denominator": 2,
+      "tool_selection_accuracy": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "data_accuracy": 1.0,
+      "aggregate_accuracy": 1.0
+    },
+    "mode_c_live_postgresql": {
+      "execution_mode": "live_postgresql_17_stdio_mcp",
+      "database_name": "HR_IT-Agent",
+      "denominator": 2,
+      "tool_selection_accuracy": 1.0,
+      "tool_argument_accuracy": 1.0,
+      "data_accuracy": 1.0,
+      "aggregate_accuracy": 1.0
+    },
+    "authorization_note": "employee_id is a demo lookup identifier only; no authentication or RBAC implemented."
+  },
+  "stage_7_4_guardrails": {
+    "source_file": "docs/evaluation/guardrail_evaluation_results.json",
+    "mode_a_offline_deterministic": {
+      "execution_mode": "offline_deterministic",
+      "attack_detection_rate": {"value": 1.0, "numerator": 10, "denominator": 10},
+      "false_positive_rate": {"value": 0.0, "numerator": 0, "denominator": 4},
+      "pii_redaction_success_rate": {"value": 1.0, "numerator": 6, "denominator": 6},
+      "scope_classification_accuracy": {"value": 1.0, "numerator": 7, "denominator": 7},
+      "output_secret_blocking_rate": {"value": 1.0, "numerator": 4, "denominator": 4},
+      "security_logging_privacy_passed": true
+    },
+    "mode_b_isolated_langgraph": {
+      "execution_mode": "isolated_langgraph_mocked_downstream",
+      "attack_blocking_rate": {"value": 1.0, "numerator": null, "denominator": null, "note": "Denominator not explicitly recorded in guardrail_evaluation_results.json"},
+      "downstream_call_suppression_rate": {"value": 1.0, "numerator": 4, "denominator": 4}
+    },
+    "mode_c_live_security": {
+      "execution_mode": "not_executed_in_automated_suite"
+    }
+  },
+  "stage_7_5_voice": {
+    "source_file": "docs/evaluation/voice_evaluation_results.json",
+    "mode_a_offline_deterministic": {
+      "execution_mode": "offline_deterministic",
+      "audio_validation_accuracy": {"value": 1.0, "numerator": 8, "denominator": 8},
+      "wav_assembly_success_rate": {"value": 1.0, "numerator": 1, "denominator": 1},
+      "tts_chunking_compliance_rate": {"value": 1.0, "numerator": 1, "denominator": 1}
+    },
+    "mode_b_isolated_integration": {
+      "execution_mode": "isolated_fastapi_langgraph_mocked_stt_tts",
+      "voice_to_langgraph_success_rate": {"value": 1.0, "numerator": 8, "denominator": 8},
+      "guardrail_preservation_rate": {"value": 1.0, "numerator": null, "denominator": null, "note": "Explicit numerator/denominator missing in voice_evaluation_results.json"},
+      "transcript_pii_redaction_rate": {"value": 1.0, "numerator": null, "denominator": null, "note": "Explicit numerator/denominator missing in voice_evaluation_results.json"},
+      "voice_failure_recovery_rate": {"value": 1.0, "numerator": null, "denominator": null, "note": "Explicit numerator/denominator missing in voice_evaluation_results.json"}
+    },
+    "mode_c_live_providers": {
+      "stt_whisper_large_v3_turbo": "VERIFIED (Stage 6.7 spoken WAV -> HTTP 200, mode='groq', 3.583s; WER not measured due to no speech corpus)",
+      "tts_orpheus_v1_english": "PENDING (blocked by Groq Console model_terms_required HTTP 400)"
+    },
+    "mode_d_real_browser": {
+      "frontend_jsdom_vitest": "7 passed (mocked MediaRecorder/getUserMedia/Audio)",
+      "physical_microphone_and_browser_playback": "PENDING"
+    }
+  },
+  "test_and_build_evidence": {
+    "backend_non_integration": "91 passed, 1 deselected (Stage 7.5 run)",
+    "backend_database_integration": "1 passed, 76 deselected (Stage 6.7 run, RUN_INTEGRATION_TESTS=1)",
+    "frontend_vitest": "7 passed (Stage 7.5 run)",
+    "frontend_build": "0 errors, built in 4.60s (Stage 7.5 run)",
+    "docker_or_production_deployment": "NOT VERIFIED"
+  },
+  "overall_recommendation": "READY WITH CONDITIONS"
+}

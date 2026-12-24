@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.Python
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Node / Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+!.env.docker.example
+
+# Local database / vector store / model caches
+postgres_data/
+backend/data/
+.cache/
+*.db
+*.sqlite3
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Development launcher logs
+.dev-logs/
+*.log
+
+# TypeScript build metadata
+*.tsbuildinfo
+# TypeScript build metadata
+*.tsbuildinfo
