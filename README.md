@@ -40,7 +40,7 @@ This repository currently implements **Phase 1: Project Foundation**, establishi
 ## 3. Directory Structure
 
 ```text
-PROJECT-A-ANTIGRAVITY/
+PROJECT-A-HELPDESK/
 ├── backend/
 │   ├── app/
 │   │   ├── api/
